@@ -1,0 +1,46 @@
+{
+  "ar": {
+    "model": "ar_JO-kareem-medium",
+    "length_scale": 1.12,
+    "phrases": {
+      "do": "دُو!",
+      "re": "رِي!",
+      "mi": "مِي!",
+      "fa": "فَا!",
+      "sol": "صُول!",
+      "la": "لَا!",
+      "si": "سِي!",
+      "listen": "اِسْمَعِي!",
+      "again": "اِسْمَعِي مَرَّةً أُخْرَى.",
+      "yourturn": "دَوْرُكِ!",
+      "yes1": "أَحْسَنْتِ!",
+      "yes2": "رَائِع!",
+      "yes3": "مُمْتَاز!",
+      "welldone": "أَحْسَنْتِ! عَزَفْتِ مُوسِيقَى جَمِيلَهْ!",
+      "letsplay": "هَيَّا نَعْزِف!",
+      "newnotes": "نَغَمَاتٌ جَدِيدَهْ!"
+    }
+  },
+  "en": {
+    "model": "en_GB-jenny_dioco-medium",
+    "length_scale": 1.1,
+    "phrases": {
+      "do": "Doh!",
+      "re": "Ray!",
+      "mi": "Me!",
+      "fa": "Fah!",
+      "sol": "Sole!",
+      "la": "Lah!",
+      "si": "See!",
+      "listen": "Listen!",
+      "again": "Let's listen again.",
+      "yourturn": "Your turn!",
+      "yes1": "Yes!",
+      "yes2": "Great job!",
+      "yes3": "Lovely!",
+      "welldone": "Well done! What lovely music!",
+      "letsplay": "Let's play music!",
+      "newnotes": "New notes!"
+    }
+  }
+}
