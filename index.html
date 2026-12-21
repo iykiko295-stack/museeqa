@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>موسيقى</title>
-<meta name="claude:search" content="A calm first music app for small children: seven big colourful xylophone bars play Do Re Mi Fa Sol La Si, and a little bird teaches the notes a few at a time. Tap a bar to hear the note and its name in Arabic or English; a gentle find-the-note game opens steps along a dotted path. Also called Museeqa or موسيقى; a toy xylophone and first music lesson.">
+<meta name="claude:search" content="A calm first music app for small children: seven big colourful xylophone bars play Do Re Mi Fa Sol La Si, and a little bird teaches the notes a few at a time. Tap a bar to hear the note and its name in Arabic or English; a gentle find-the-note game opens steps along a dotted path. Four little songs to listen to and play along with, the bars lighting up in time. Also called Museeqa or موسيقى; a toy xylophone and first music lesson.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="موسيقى">
@@ -198,6 +198,42 @@ svg{display:block}
 .done-acts .btn svg{width:32px;height:32px}
 .done-acts .btn.primary{padding:0 28px}
 
+/* ---------- songs ---------- */
+/* the Songs card on the path sits beside the big xylophone card (it is hidden when grown-ups turn songs off) */
+.free.songs{background:#E6F1FB}
+.free.songs b svg{fill:#3F5BD9}
+.songlist{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:center;
+  gap:clamp(14px,2.4vw,30px);padding:8px 28px 32px;max-width:1260px;width:100%;margin-inline:auto}
+.song{height:min(100%,430px);min-width:0;border:0;border-radius:32px;background:var(--bg,var(--paper));color:var(--ink);padding:18px 12px 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:inset 0 -6px 0 rgba(29,49,70,.06),var(--shadow)}
+.song:active{transform:scale(.97)}
+.song>svg{width:100%;max-width:220px;height:auto;max-height:74%;min-height:0;flex:1 1 auto}
+.song>span{font-size:clamp(14px,1.9vh,18px);font-weight:700;line-height:1.25;color:var(--ink-soft);text-align:center}
+.xybtn{height:64px;padding:0 10px}
+.xybtn svg{width:96px;height:auto}
+.songbadge{display:flex;align-items:center;gap:10px;height:56px;min-width:0;padding-inline:8px 16px;background:var(--paper);border-radius:18px;box-shadow:var(--shadow)}
+.songbadge svg{width:44px;height:44px;flex:none}
+.songbadge span{font-size:16px;font-weight:700;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+/* the two big picture buttons: the bird sings the song (listen), the mallet is her turn (play along) */
+.mode{width:76px;height:76px;flex:none;border:0;border-radius:24px;background:var(--paper);box-shadow:var(--shadow);padding:0;display:grid;place-items:center;color:var(--ink)}
+.mode .bird{width:60px}
+.mode>svg.mallet{width:46px;height:46px}
+.mode[aria-pressed="true"]{box-shadow:0 0 0 4px var(--gold),var(--shadow)}
+.mode.invite{animation:breathe 2.8s ease-in-out infinite}
+.mode:active{transform:scale(.95);animation:none}
+/* listening: each bar lights up as its note sounds */
+.bar.on{filter:brightness(1.14) saturate(1.08);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.13),inset 0 8px 0 rgba(255,255,255,.24),0 0 0 10px rgba(255,180,0,.5)}
+/* playing along: the bar whose turn it is glows softly (and keeps a still ring when animations are off) */
+.bar.cue{animation:glow 1.3s ease-in-out infinite;filter:brightness(1.06)}
+.calm .bar.cue{box-shadow:inset 0 -10px 0 rgba(0,0,0,.13),inset 0 8px 0 rgba(255,255,255,.24),0 0 0 12px rgba(255,180,0,.55)}
+/* a tap on the glowing bar when the same note comes next: it still lights up brighter for a moment */
+.bar.on.cue,.calm .bar.on.cue{animation:none;filter:brightness(1.2) saturate(1.1);
+  box-shadow:inset 0 -10px 0 rgba(0,0,0,.13),inset 0 8px 0 rgba(255,255,255,.24),0 0 0 16px rgba(255,180,0,.7)}
+/* the end of a song: the song's picture pops up for a moment; it never blocks a tap */
+.yay{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
+.yay svg{width:clamp(150px,30vh,260px);height:auto;filter:drop-shadow(0 14px 30px rgba(29,49,70,.18))}
+
 /* ---------- grown-ups ---------- */
 .scrim{position:fixed;inset:0;z-index:30;background:var(--scrim);display:grid;place-items:center;padding:16px}
 .sheet{width:min(620px,100%);max-height:100%;overflow-y:auto;background:var(--paper);border-radius:30px;padding:20px 22px 16px;box-shadow:0 20px 60px rgba(29,49,70,.25)}
@@ -235,6 +271,8 @@ svg{display:block}
 
 /* portrait (iPad upright) */
 @media (max-aspect-ratio:1/1){
+  .songlist{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+  .song{height:min(100%,380px)}
   .xylo{gap:clamp(6px,1.4vw,16px)}
   .bar{height:calc(var(--h) * min(94%, 620px))}
   .bar .nm{font-size:clamp(22px,4.4vw,40px)}
@@ -249,6 +287,12 @@ svg{display:block}
   .dots{gap:6px}
   .sbadge svg{display:none}
   .seg.lang button{padding:4px 12px;font-size:16px}
+  .songlist{padding:6px 16px 18px}
+  .songbadge span{display:none}
+  .songbadge{padding-inline:6px}
+  .mode{width:64px;height:64px;border-radius:20px}
+  .mode .bird{width:52px}
+  .xybtn svg{width:72px}
 }
 @media (max-width:520px){
   .brand{display:none}
@@ -286,7 +330,31 @@ svg{display:block}
     <div class="path" id="pathGrid">
       <svg id="pathLines" aria-hidden="true"></svg>
       <button id="freeBtn" class="free" type="button"><span id="freeArt" style="display:contents"></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6l11-6.8z"/></svg><span data-t="play">اعزفي</span></b></button>
+      <button id="songsBtn" class="free songs" type="button"><span id="songsArt" style="display:contents"></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.6l9-2.1v12.3a3.2 3.2 0 1 1-2-2.96V6.2l-5 1.2v9.4a3.2 3.2 0 1 1-2-2.96z"/></svg><span data-t="songs">أغاني</span></b></button>
     </div>
+  </section>
+
+  <!-- songs: a few short tunes, each a big picture -->
+  <section id="songs" class="screen" aria-label="أغاني" hidden>
+    <header class="top">
+      <button id="songsBack" class="btn icon back" type="button" data-tl="back"><svg viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></svg></button>
+      <div class="grow"></div>
+      <button id="songsXylo" class="btn xybtn" type="button" data-tl="play"></button>
+    </header>
+    <div class="songlist" id="songList"></div>
+  </section>
+
+  <!-- one song: the bird sings it and the bars light up, then she plays it along with the lights -->
+  <section id="song" class="screen" aria-label="أغنية" hidden>
+    <header class="top">
+      <button id="songBack" class="btn icon back" type="button" data-tl="back"><svg viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></svg></button>
+      <div class="songbadge" id="songBadge"></div>
+      <div class="grow"></div>
+      <button id="songListen" class="mode" type="button" data-tl="listenSong" aria-pressed="false"></button>
+      <button id="songAlong" class="mode" type="button" data-tl="playAlong" aria-pressed="false"></button>
+    </header>
+    <div class="stage"><div class="xylo" id="sx"><svg class="rails" aria-hidden="true"></svg></div></div>
+    <div class="yay" id="yay" aria-hidden="true" hidden></div>
   </section>
 
   <!-- free play: the whole xylophone -->
@@ -365,6 +433,22 @@ svg{display:block}
         </div>
       </div>
       <div class="set-row">
+        <h3 data-t="songsSet">الأغاني</h3>
+        <p data-t="songsHint"></p>
+        <div class="seg" data-key="songs">
+          <button type="button" data-v="1"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2.2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.3" r="2.5"/></svg><span data-t="songsOn">مع أغانٍ</span></button>
+          <button type="button" data-v="0"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2.2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.3" r="2.5"/><path d="M3.5 3.5l17 17"/></svg><span data-t="songsOff">بدون أغانٍ</span></button>
+        </div>
+      </div>
+      <div class="set-row" id="alongRow">
+        <h3 data-t="along">العزف مع الأغنية</h3>
+        <p data-t="alongHint"></p>
+        <div class="seg" data-key="along">
+          <button type="button" data-v="any"><svg viewBox="0 0 24 24"><path d="M5 7.5v9M9.7 6v12M14.3 7v10M19 8.5v7"/></svg><span data-t="alongAny">أيّ شريط</span></button>
+          <button type="button" data-v="lit"><svg viewBox="0 0 24 24"><path d="M12 8v12"/><path d="M12 3.2v1.3M6.6 5.4l1 1M17.4 5.4l-1 1M4.6 10.6h1.5M17.9 10.6h1.5"/></svg><span data-t="alongLit">الشريط المضيء</span></button>
+        </div>
+      </div>
+      <div class="set-row">
         <h3 data-t="steps">خطوات التعلّم</h3>
         <p data-t="stepsHint"></p>
         <div class="srows" id="srows"></div>
@@ -422,6 +506,28 @@ const STEPS = [
 ];
 
 /* =====================================================================
+   THE SONGS. Edit this list to change or add songs. Use only the seven notes above.
+     id      a short unique name
+     pic     the picture on the song's card: 'star', 'lamb', 'bun' or 'bell' (drawn further down, in SONG_PICS)
+     ar, en  the song's name, shown small under the picture for the grown-up
+     beat    seconds per beat when the app plays it (bigger is slower; .55 to .7 is calm)
+     tune    the notes in order, with spaces between them. A note lasts one beat;
+             add :2 for two beats, :4 for four, :.5 for half a beat. "|" between phrases is only there to read it.
+   Keep songs short: she plays one note per tap.
+   ===================================================================== */
+const SONGS = [
+  { id: 'twinkle', pic: 'star', ar: 'النجمة الصغيرة', en: 'Twinkle, Twinkle, Little Star', beat: .66,
+    tune: 'do do sol sol la la sol:2 | fa fa mi mi re re do:2' },
+  { id: 'lamb', pic: 'lamb', ar: 'ماري والخروف الصغير', en: 'Mary Had a Little Lamb', beat: .56,
+    tune: 'mi re do re mi mi mi:2 | re re re:2 mi sol sol:2 | mi re do re mi mi mi mi | re re mi re do:4' },
+  { id: 'buns', pic: 'bun', ar: 'الكعك الساخن', en: 'Hot Cross Buns', beat: .66,
+    tune: 'mi re do:2 | mi re do:2 | do:.5 do:.5 do:.5 do:.5 re:.5 re:.5 re:.5 re:.5 | mi re do:2' },
+  // the "ding, dang, dong" ending needs a note lower than Do, so the song stops after "morning bells are ringing"
+  { id: 'jacques', pic: 'bell', ar: 'الأخ جاك', en: 'Frère Jacques', beat: .6,
+    tune: 'do re mi do | do re mi do | mi fa sol:2 | mi fa sol:2 | sol:.5 la:.5 sol:.5 fa:.5 mi do | sol:.5 la:.5 sol:.5 fa:.5 mi do:2' }
+];
+
+/* =====================================================================
    WORDS ON SCREEN, in both languages. The child needs almost none of them;
    most are for the grown-up area. Numbers come in already written (١٢٣ or 123).
    ===================================================================== */
@@ -437,7 +543,12 @@ const TEXT = {
     step: n => `الخطوة ${n}`, choose: n => `تختار من ${n}`, sep: '، ',
     isDone: 'تمّت', isNext: 'التالية', isLocked: 'لم تُفتح بعد', open: 'افتح',
     reset: 'مسح التقدّم والبدء من جديد', resetQ: 'نمسح كل التقدّم؟', yes: 'نعم، امسح', no: 'لا',
-    saved: 'التقدّم والإعدادات محفوظة على هذا الجهاز فقط.'
+    saved: 'التقدّم والإعدادات محفوظة على هذا الجهاز فقط.',
+    songs: 'أغاني', listenSong: 'اسمعي الأغنية', playAlong: 'اعزفي مع الأغنية',
+    songsSet: 'الأغاني', songsHint: 'بطاقة أغانٍ قصيرة بجانب بطاقة العزف: تسمع الأغنية، ثم تعزفها مع الأضواء.',
+    songsOn: 'مع أغانٍ', songsOff: 'بدون أغانٍ',
+    along: 'العزف مع الأغنية', alongHint: 'أيّ شريط تضغطه يعزف النغمة التالية، أو تنتظر الأغنية الشريط المضيء.',
+    alongAny: 'أيّ شريط', alongLit: 'الشريط المضيء'
   },
   en: {
     app: 'Museeqa', start: "Let's start", play: 'Play', home: 'Home', back: 'Back', path: 'Steps',
@@ -450,7 +561,12 @@ const TEXT = {
     step: n => `Step ${n}`, choose: n => `chooses from ${n}`, sep: ' · ',
     isDone: 'Done', isNext: 'Next', isLocked: 'Not open yet', open: 'Open',
     reset: 'Clear progress and start again', resetQ: 'Clear all progress?', yes: 'Yes, clear', no: 'No',
-    saved: 'Progress and settings are saved on this device only.'
+    saved: 'Progress and settings are saved on this device only.',
+    songs: 'Songs', listenSong: 'Listen to the song', playAlong: 'Play along',
+    songsSet: 'Songs', songsHint: 'A Songs card next to the big xylophone card: she hears a short tune, then plays it along with the lights.',
+    songsOn: 'On', songsOff: 'Off',
+    along: 'Playing along', alongHint: 'Any bar she taps plays the next note, or the song waits for the lit bar.',
+    alongAny: 'Any bar', alongLit: 'Lit bar only'
   }
 };
 
@@ -478,10 +594,12 @@ const barH = id => (1 - NOTE[id].semi * .036).toFixed(3);
 
 /* ---------------- settings and progress (this device only) ---------------- */
 const KEY = 'museeqa.v1';
-const store = { lang: 'ar', sound: true, voice: true, volume: 'soft', done: {} };
+const store = { lang: 'ar', sound: true, voice: true, volume: 'soft', songs: true, along: 'any', done: {} };
 try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (!store.done || typeof store.done !== 'object') store.done = {};
 if (!TEXT[store.lang]) store.lang = 'ar';
+if (typeof store.songs !== 'boolean') store.songs = true;
+if (store.along !== 'any' && store.along !== 'lit') store.along = 'any';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const moving = () => !reduced.matches;
@@ -758,12 +876,20 @@ document.querySelectorAll('.xylo').forEach(box => new ResizeObserver(() => drawR
 
 /* ---------------- screens ---------------- */
 const S = { screen: 'home', tok: 0, si: 0, step: null, r: 0, R: null, past: [], phase: '', q: 0, named: false, miss: 0, idle: 0, waitAt: 0,
-            nameT: 0, lastTap: 0, shownAt: -1e9, fresh: null };
+            nameT: 0, lastTap: 0, shownAt: -1e9, fresh: null,
+            song: null, sq: 0, mode: '', k: 0, lastAdv: 0 };
 function show(name) {
   if (S.screen !== name) S.shownAt = performance.now();
   S.screen = name; S.tok++;
-  for (const id of ['home', 'path', 'play', 'step']) $(id).hidden = id !== name;
+  for (const id of ['home', 'path', 'play', 'step', 'songs', 'song']) $(id).hidden = id !== name;
   Voice.stop(); FX.clear(); clearTimeout(S.nameT);
+}
+// the bird says a bar's name just after its note. When she taps quickly it waits for a pause,
+// so names don't pile up on top of the notes, and only the bar she stops on is named.
+function nameAfter(id, screen) {
+  const now = performance.now(), fast = now - S.lastTap < 900; S.lastTap = now;
+  clearTimeout(S.nameT);
+  S.nameT = setTimeout(() => { if (S.screen === screen) Voice.say([id]); }, fast ? 900 : 400);
 }
 // Two guards against taps meant for something that is no longer there:
 // - a finger that keeps tapping the same corner must not walk on through the next screens
@@ -812,13 +938,17 @@ function renderPath() {
   S.fresh = null;
   layoutPath();
 }
-// free play first, then the stones in a snake: across, down, back
+// free play first, then the stones in a snake: across, down, back.
+// With songs on, the Songs card shares the free-play corner: below it (landscape) or beside it (portrait).
 function layoutPath() {
   const grid = $('pathGrid'), n = STEPS.length, wide = grid.clientWidth >= grid.clientHeight * 1.15;
   const cols = wide ? (n <= 6 ? 3 : 4) : (n <= 6 ? 2 : 3), rows = Math.ceil(n / cols);
+  const songs = store.songs && SONGS.length > 0, R = songs && wide ? Math.max(rows, 2) : rows;
+  $('songsBtn').hidden = !songs;
   grid.style.gridTemplateColumns = wide ? `minmax(0,1.3fr) repeat(${cols},minmax(0,1fr))` : `repeat(${cols},minmax(0,1fr))`;
-  grid.style.gridTemplateRows = wide ? `repeat(${rows},minmax(0,1fr))` : `minmax(0,${rows > 3 ? 1 : 1.25}fr) repeat(${rows},minmax(0,1fr))`;
-  $('freeBtn').style.gridArea = wide ? `1 / 1 / ${rows + 1} / 2` : `1 / 1 / 2 / ${cols + 1}`;
+  grid.style.gridTemplateRows = wide ? `repeat(${R},minmax(0,1fr))` : `minmax(0,${rows > 3 ? 1 : 1.25}fr) repeat(${rows},minmax(0,1fr))`;
+  $('freeBtn').style.gridArea = wide ? `1 / 1 / ${songs ? R : rows + 1} / 2` : `1 / 1 / 2 / ${songs ? cols : cols + 1}`;
+  $('songsBtn').style.gridArea = wide ? `${R} / 1 / ${R + 1} / 2` : `1 / ${cols} / 2 / ${cols + 1}`;
   grid.querySelectorAll('.cell').forEach((cell, i) => {
     const r = Math.floor(i / cols), k = i % cols, c = r % 2 ? cols - 1 - k : k;
     cell.style.gridArea = wide ? `${r + 1} / ${c + 2}` : `${r + 2} / ${c + 1}`;
@@ -881,11 +1011,8 @@ $('playBack').addEventListener('click', () => { Sound.unlock(); openPath(); });
 function strike(bar, e) {
   const id = bar.dataset.n;
   Sound.note(id); hit(bar, e && e.clientX, e && e.clientY); birdDo($('playBird'), 'bop', 350);
-  // the name comes just after the note. When she taps or slides quickly it waits for a pause,
-  // so names don't pile up on top of the notes, and only the bar she stops on is named.
-  const now = performance.now(), fast = now - S.lastTap < 900; S.lastTap = now;
-  clearTimeout(S.nameT);
-  S.nameT = setTimeout(() => { if (S.screen === 'play') Voice.say([id]); }, fast ? 900 : 400);
+  // the name comes just after the note (when she taps or slides quickly, only the bar she stops on)
+  nameAfter(id, 'play');
 }
 const glide = new Map();          // finger -> the bar it is on, so a finger sliding across plays every bar
 px.addEventListener('pointerdown', e => {
@@ -1088,6 +1215,243 @@ $('donePath').addEventListener('click', () => { Sound.unlock(); openPath(); });
 $('doneAgain').addEventListener('click', () => { Sound.unlock(); openStep(S.si); });
 $('doneNext').addEventListener('click', () => { Sound.unlock(); openStep(S.si + 1); });
 
+/* ---------------- songs ----------------
+   A song screen has the whole xylophone. First the bird sings the song and each bar lights up as its note
+   sounds (listen). Then it is her turn (play along): the bar whose turn it is glows and waits for her.
+   Nothing can go wrong. With "any bar" (the default) every tap plays the next note of the song, so she
+   always makes the tune; with "lit bar only" (grown-ups' area) the song waits for the glowing bar and
+   other bars just play their own note, softly. No buzzer, no score, no timer. */
+// a fluffy outline: n round bumps around an ellipse (the lamb's wool)
+function fluff(cx, cy, rx, ry, n) {
+  const P = Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const [x1, y1] = P[i], [x2, y2] = P[(i + 1) % n], r = (Math.hypot(x2 - x1, y2 - y1) * .62).toFixed(1);
+    d += `A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }
+  return d + 'Z';
+}
+// the songs' pictures, drawn like the bird: soft colours and a dark outline. bg is the card's colour.
+const SONG_PICS = {
+  star: { bg: '#FFF5D6', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M86 10v11M80.5 15.5h11M14 70v9M9.5 74.5h9" stroke="#FFB400" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M50 10L61.2 36.6L89.9 39L68.1 57.9L74.7 86L50 71L25.3 86L31.9 57.9L10.1 39L38.8 36.6Z" fill="#FFC93C" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="43" cy="49" r="3.6" fill="${INK}"/><circle cx="57" cy="49" r="3.6" fill="${INK}"/>
+    <circle cx="37.5" cy="57" r="3.6" fill="#FF9EB5" opacity=".8"/><circle cx="62.5" cy="57" r="3.6" fill="#FF9EB5" opacity=".8"/>
+    <path d="M44.5 57.5q5.5 4.6 11 0" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/></svg>` },
+  lamb: { bg: '#E9F6EC', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M42 66v17M52 68v16M67 68v16M77 65v17" stroke="#5B4B45" stroke-width="7" stroke-linecap="round"/>
+    <path d="${fluff(88, 48, 5, 5, 5)}" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="${fluff(60, 52, 26, 18, 11)}" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="37" cy="41" rx="9" ry="4.8" transform="rotate(28 37 41)" fill="#B8968A" stroke="${INK}" stroke-width="3.5"/>
+    <ellipse cx="25" cy="47" rx="13" ry="15" fill="#F6D2BE" stroke="${INK}" stroke-width="4"/>
+    <path d="${fluff(26, 33, 8, 4.5, 5)}" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="21" cy="47" r="3.4" fill="${INK}"/><circle cx="17.5" cy="54" r="3.2" fill="#FF9EB5" opacity=".8"/>
+    <path d="M15 58.5q3.2 2.2 6.4 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>` },
+  bun: { bg: '#FFEEE0', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M37 25c-4-3-4-6 0-9s4-6 0-9M50 23c-4-3-4-6 0-9s4-6 0-9M63 25c-4-3-4-6 0-9s4-6 0-9" fill="none" stroke="#98AABD" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="50" cy="86" rx="40" ry="6" fill="#E4EAF1"/>
+    <path d="M12 72C12 47 29 33 50 33S88 47 88 72C88 80 74 84 50 84S12 80 12 72Z" fill="#E9A15A" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M25 52q7-10 19-13" fill="none" stroke="#F6C68F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M19 62q31-12 62 0M50 36q-5 22 0 46" fill="none" stroke="#FFF7EC" stroke-width="8" stroke-linecap="round"/></svg>` },
+  bell: { bg: '#E9F1FD', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M12 38q-6 9 0 18M88 38q6 9 0 18" fill="none" stroke="#98AABD" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M50 8v8" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="86" r="7" fill="#E07A3A" stroke="${INK}" stroke-width="4"/>
+    <path d="M23 72C27 65 29 57 29 45C29 30 38 21 50 21S71 30 71 45C71 57 73 65 77 72Z" fill="#FFC93C" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M18.5 72h63a5 5 0 0 1 0 10h-63a5 5 0 0 1 0-10Z" fill="#F2A91C" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M39 33q-4 7-4 19" fill="none" stroke="#FFE7A3" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="50" cy="19" r="5" fill="#FFC93C" stroke="${INK}" stroke-width="4"/></svg>` }
+};
+// two beamed notes, for the Songs card on the path and any song without a picture
+const SONGS_ART = `<svg viewBox="0 0 120 100" aria-hidden="true">
+  <path d="M104 14v10M99 19h10M14 26v8M10 30h8" stroke="#FFB400" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M46 72V24M96 62V14" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M46 20L96 10V24L46 34Z" fill="${INK}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="35" cy="74" rx="13" ry="9.5" transform="rotate(-22 35 74)" fill="${NOTES[0].c}" stroke="${INK}" stroke-width="4"/>
+  <ellipse cx="85" cy="64" rx="13" ry="9.5" transform="rotate(-22 85 64)" fill="${NOTES[4].c}" stroke="${INK}" stroke-width="4"/></svg>`;
+const MALLET = `<svg class="mallet" viewBox="0 0 48 48" aria-hidden="true"><g stroke-linecap="round">
+  <path d="M10 39L29 20" stroke="${INK}" stroke-width="8"/><path d="M10 39L29 20" stroke="#C98B5C" stroke-width="3.6"/>
+  <circle cx="33" cy="15.5" r="8.5" fill="#FFF3DD" stroke="${INK}" stroke-width="3.6"/></g></svg>`;
+const songPic = s => (SONG_PICS[s.pic] || { bg: '', svg: SONGS_ART });
+const songName = s => s[store.lang] || s.en || s.ar || s.id;
+const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// read each song's tune into [note, beats] pairs; a mistake in a song is reported in the browser console
+// (a "|" only separates phrases for reading, so it may also touch a note: "mi re do:2| mi")
+SONGS.forEach((s, i) => {
+  s.notes = String(s.tune || '').replace(/\|/g, ' ').split(/\s+/).filter(Boolean).map(w => {
+    const [id, len] = w.split(':'), b = len === undefined || len === '' ? 1 : +len;
+    if (!NOTE[id]) console.warn(`Museeqa: song "${s.id}" has "${w}": "${id}" is not one of the seven notes (do re mi fa sol la si); it is left out`);
+    else if (!(b > 0)) console.warn(`Museeqa: song "${s.id}" has "${w}": the length after ":" should be a number of beats, such as 2 or .5; it is left out`);
+    return [id, b];
+  }).filter(([id, b]) => !!NOTE[id] && b > 0);
+  if (!(s.beat > 0)) s.beat = .62;
+  if (!SONG_PICS[s.pic]) console.warn(`Museeqa: song "${s.id}" has an unknown picture "${s.pic}"`);
+  if (SONGS.findIndex(o => o.id === s.id) !== i) console.warn(`Museeqa: two songs are called "${s.id}"`);
+});
+const SONGLIST = SONGS.filter(s => s.notes.length);
+const ALL = NOTES.map(n => n.id);
+const sx = $('sx');
+$('songsArt').innerHTML = SONGS_ART;
+$('songsXylo').innerHTML = xyloSVG(ALL, { mallet: true });
+$('songListen').innerHTML = birdSVG();
+$('songAlong').innerHTML = MALLET;
+
+function openSongs() { show('songs'); renderSongs(); }
+function renderSongs() {
+  $('songList').innerHTML = SONGLIST.map((s, i) => {
+    const p = songPic(s);
+    return `<button class="song" type="button" data-i="${i}"${p.bg ? ` style="--bg:${p.bg}"` : ''}>${p.svg}<span>${esc(songName(s))}</span></button>`;
+  }).join('');
+}
+function renderSongBadge() {
+  const s = S.song; if (!s) return;
+  $('songBadge').innerHTML = `${songPic(s).svg}<span>${esc(songName(s))}</span>`;
+  $('song').setAttribute('aria-label', songName(s));
+}
+function openSong(i) {
+  const song = SONGLIST[i]; if (!song) return;
+  show('song');
+  Object.assign(S, { song, k: 0, lastAdv: 0 });
+  $('yay').hidden = true; $('songAlong').classList.remove('invite');
+  renderSongBadge(); setBars(sx, ALL); setMode('');
+  // the song starts by itself, unless she has already tapped the bird or the mallet, or the app went to the background
+  const tok = S.tok, q = ++S.sq;
+  setTimeout(() => { if (tok === S.tok && q === S.sq && !document.hidden) listenSong(tok); }, 450);
+}
+function setMode(m) {
+  S.mode = m;
+  $('songListen').setAttribute('aria-pressed', String(m === 'listen'));
+  $('songAlong').setAttribute('aria-pressed', String(m === 'along'));
+  if (m === 'listen' || m === 'along') $('songAlong').classList.remove('invite');
+}
+function clearLights() { sx.querySelectorAll('.bar').forEach(b => { b.classList.remove('on', 'cue'); clearTimeout(b._on); }); }
+function flash(bar, ms) {
+  if (!bar) return;
+  bar.classList.add('on'); clearTimeout(bar._on); bar._on = setTimeout(() => bar.classList.remove('on'), ms);
+}
+// the bar under her finger dips, without a note of its own floating up
+function dip(bar) {
+  if (!bar || !moving()) return;
+  bar.animate([{ transform: 'none' }, { transform: 'translateY(6px) scale(.97)', offset: .22 }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+}
+// the bar whose turn it is glows (the glow starts again even when the same bar comes twice)
+function cue() {
+  sx.querySelectorAll('.bar.cue').forEach(b => b.classList.remove('cue'));
+  const b = S.song && S.song.notes[S.k] && barOf(sx, S.song.notes[S.k][0]); if (!b) return;
+  void b.offsetWidth; b.classList.add('cue');
+}
+// listen: the bird sings the song and each bar lights up in time with its note; then it is her turn
+async function listenSong(tok) {
+  const q = ++S.sq, live = () => tok === S.tok && q === S.sq, song = S.song;
+  setMode('listen'); clearLights(); clearTimeout(S.nameT); $('yay').hidden = true;
+  await Voice.say(['listen']); if (!live()) return;
+  await sleep(300); if (!live()) return;
+  // the sound must be running (iOS pauses it for Siri, an alarm or a call); otherwise the notes would wait and then
+  // all sound at once. If it does not run, the song stops and the xylophone rests; the bird plays it again.
+  const paused = () => store.sound && Sound.ctx && Sound.ctx.state !== 'running';
+  for (let w = 0; paused() && w < 15; w++) { await sleep(100); if (!live()) return; }
+  const stop = () => { S.sq++; setMode(''); clearLights(); };
+  if (paused()) { stop(); return; }
+  const beat = song.beat * 1000;
+  let at = performance.now() + 100;
+  for (const [id, beats] of song.notes) {
+    const early = at - performance.now() - 90;        // wake a little before the note, then place it exactly
+    if (early > 0) { await sleep(early); if (!live()) return; }
+    if (paused()) { stop(); return; }
+    if (at < performance.now() - 40) at = performance.now() + 20;   // after a hiccup the tune carries on calmly, never in a rush
+    const lead = Math.max(0, at - performance.now()), len = beats * beat;
+    Sound.note(id, { when: lead / 1000, vel: .85 });
+    setTimeout(() => {
+      if (!live()) return;
+      const b = barOf(sx, id);
+      flash(b, Math.min(len * .8, 560)); hit(b); birdDo($('songListen'), 'sing', 320);
+    }, lead);
+    at += len;
+  }
+  await sleep(Math.max(0, at - performance.now()) + 250); if (!live()) return;
+  setMode('yay');
+  await songYay(live, false); if (!live()) return;
+  await sleep(200); if (!live()) return;
+  playAlong(tok);
+}
+// play along: the bars light up one at a time, in order, and wait for her
+function playAlong(tok) {
+  if (tok !== S.tok || !S.song) return;
+  S.sq++; setMode('along'); S.k = 0; S.lastAdv = 0;
+  clearLights(); clearTimeout(S.nameT); $('yay').hidden = true;
+  cue();
+  Voice.say(['yourturn']);
+}
+function onSongBar(b, e) {
+  const id = b.dataset.n, x = e ? e.clientX : undefined, y = e ? e.clientY : undefined;
+  if (S.mode === 'along') {
+    const want = S.song.notes[S.k][0], T = barOf(sx, want), now = performance.now();
+    if (store.along !== 'lit' || id === want) {
+      if (now - S.lastAdv < 150) { dip(b); return; }   // several fingers at once (a slap) count as one tap
+      S.lastAdv = now;
+      Sound.note(want);
+      if (T === b) hit(b, x, y); else { dip(b); hit(T); }
+      flash(T, 320);
+      S.k++;
+      if (S.k >= S.song.notes.length) { songDone(S.tok, want); return; }
+      nameAfter(want, 'song');
+      cue();
+    } else {
+      // another bar while the song waits for the lit one: it is welcome, it just plays its own note softly
+      // (the lit bar keeps glowing as it was)
+      Sound.note(id, { vel: .55 }); hit(b, x, y); nameAfter(id, 'song');
+    }
+    return;
+  }
+  // while the song plays (or the celebration) she can join in quietly; no names over the music
+  if (S.mode === 'listen' || S.mode === 'yay') { Sound.note(id, { vel: .5 }); hit(b, x, y); return; }
+  // resting: the xylophone plays freely, as in free play
+  Sound.note(id); hit(b, x, y); birdDo($('songListen'), 'bop', 350); nameAfter(id, 'song');
+}
+// the last note: its name, then a short celebration; afterwards the mallet button gently invites another go
+async function songDone(tok, last) {
+  const q = ++S.sq, live = () => tok === S.tok && q === S.sq;
+  setMode('yay'); clearTimeout(S.nameT); clearLights();
+  await sleep(450); if (!live()) return;
+  await Voice.say([last]); if (!live()) return;
+  await songYay(live, true); if (!live()) return;
+  setMode(''); $('songAlong').classList.add('invite');
+}
+// the song's picture pops up with a little burst of colour and the happy chime; after playing along, "well done"
+async function songYay(live, big) {
+  const yay = $('yay'), ms = big ? 2600 : 1900, t0 = performance.now();
+  yay.innerHTML = songPic(S.song).svg; yay.hidden = false;
+  const img = yay.firstElementChild;
+  if (moving()) img.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: .3 }, { transform: 'scale(1)', opacity: 1, offset: .45 },
+    { transform: 'scale(1)', opacity: 1, offset: .85 }, { transform: 'scale(.92)', opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
+  burstAt(img, big ? 60 : 30); Sound.happy(); birdDo($('songListen'), 'hop', 700);
+  if (big) { await sleep(350); if (!live()) return; await Voice.say(['welldone']); if (!live()) return; }
+  const rest = ms - (performance.now() - t0);
+  if (rest > 0) { await sleep(rest); if (!live()) return; }
+  yay.hidden = true;
+}
+sx.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.bar'); if (!b) return;
+  e.preventDefault(); Sound.unlock(); onSongBar(b, e);
+});
+sx.addEventListener('click', e => { if (e.detail !== 0) return; const b = e.target.closest('.bar'); if (b) { Sound.unlock(); onSongBar(b, null); } });
+$('songsBtn').addEventListener('click', () => { Sound.unlock(); openSongs(); });
+$('songsBack').addEventListener('click', () => { Sound.unlock(); openPath(); });
+$('songsXylo').addEventListener('click', () => { Sound.unlock(); openPlay(); });
+$('songList').addEventListener('click', e => { const c = e.target.closest('.song'); if (!c) return; Sound.unlock(); openSong(+c.dataset.i); });
+$('songBack').addEventListener('click', () => { Sound.unlock(); openSongs(); });
+$('songListen').addEventListener('click', () => { Sound.unlock(); listenSong(S.tok); });
+$('songAlong').addEventListener('click', () => { Sound.unlock(); playAlong(S.tok); });
+// the app going to the background stops a song that is about to start, playing or celebrating; she finds the
+// xylophone resting when she comes back (playing along just waits for her, so it stays as it is)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || S.screen !== 'song' || S.mode === 'along') return;
+  const done = S.mode === 'yay' && S.song && S.k >= S.song.notes.length;
+  S.sq++; setMode(''); clearLights(); $('yay').hidden = true;
+  if (done) $('songAlong').classList.add('invite');
+});
+
 /* ---------------- grown-ups: hold the button to open ---------------- */
 const HOLD_MS = 1600;
 const GEAR = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -1119,6 +1483,7 @@ function closeParents() {
   if (S.screen === 'path') renderPath();
 }
 function renderParents() {
+  $('alongRow').hidden = !store.songs;
   const cur = currentStep();
   $('srows').innerHTML = STEPS.map((s, i) => {
     const st = stepState(i), times = store.done[s.id] || 0;
@@ -1158,9 +1523,10 @@ document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e
   const b = e.target.closest('button'); if (!b) return;
   Sound.unlock();
   const key = seg.dataset.key, v = b.dataset.v;
-  store[key] = key === 'lang' || key === 'volume' ? v : v === '1';
+  store[key] = key === 'lang' || key === 'volume' || key === 'along' ? v : v === '1';
   save();
   if (key === 'lang') applyLang();
+  if (key === 'songs') $('alongRow').hidden = !store.songs;
   if (key === 'sound' && !store.sound) Voice.stop();
   if (key === 'voice' && !store.voice) Voice.stop();
   if (key === 'volume') Sound.setVolume();
@@ -1177,6 +1543,8 @@ function applyLang() {
   if (!$('parents').hidden) { renderParents(); resetRow(false); }
   if (S.screen === 'path') renderPath();
   if (S.screen === 'play') setBars(px, NOTES.map(n => n.id));
+  if (S.screen === 'songs') renderSongs();
+  if (S.screen === 'song') { renderSongBadge(); setBars(sx, ALL); if (S.mode === 'along') cue(); }
 }
 
 /* ---------------- start ---------------- */
@@ -1186,7 +1554,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { Voi
 const applyCalm = () => document.body.classList.toggle('calm', !moving());
 reduced.addEventListener && reduced.addEventListener('change', applyCalm);
 FX.init(); applyCalm(); applyLang(); syncSegs(); openHome();
-window.__museeqa = { S, STEPS, NOTES, GAMES, store, Sound, Voice, openStep, openPath, openPlay, openHome, openParents, stepState, currentStep };
+window.__museeqa = { S, STEPS, NOTES, GAMES, SONGS: SONGLIST, store, Sound, Voice, openStep, openPath, openPlay, openHome, openParents, openSongs, openSong, stepState, currentStep };
 // offline copy; inside a sandboxed frame (a Claude page) there is no service worker, and reading it throws
 try { if (typeof PACKAGE !== 'undefined' && PACKAGE && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 })();

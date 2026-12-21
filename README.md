@@ -2,8 +2,9 @@
 
 A calm first music app for a 3‑year‑old. She taps seven big coloured xylophone bars and hears
 **Do Re Mi Fa Sol La Si** (دو ري مي فا صول لا سي). A little bird teaches her the notes a few at a
-time, and a gentle game asks her to find the note the bird sings. The app works in Arabic and
-English, on screen and spoken.
+time, and a gentle game asks her to find the note the bird sings. Four short songs let her listen
+and then play along, with the bars lighting up. The app works in Arabic and English, on screen and
+spoken.
 
 It is built the same way as **Horoofi** and **Alwani**: one `index.html` file with plain HTML, CSS and
 JavaScript. There is no framework, no build step and no internet needed. The voice clips and the
@@ -35,7 +36,7 @@ music playback, so on recent iPadOS versions it plays even when the iPad is set 
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app. The parts you are likely to edit are at the top of the main `<script>`: `NOTES`, `STEPS`, `TEXT`, then `GAMES` further down. |
+| `index.html` | The whole app. The parts you are likely to edit are at the top of the main `<script>`: `NOTES`, `STEPS`, `SONGS`, `TEXT`, then `GAMES` further down. |
 | `sw.js` | Keeps the app on the device for offline use (copied from Alwani). |
 | `manifest.webmanifest`, `icon-*.png` | Home‑screen name and icons. |
 | `voice/phrases.json` | The words the voice says, in both languages. |
@@ -47,8 +48,9 @@ music playback, so on recent iPadOS versions it plays even when the iPad is set 
 
 1. **Home**: one big start button and the language switch (عربي / English).
 2. **The path**: round stepping stones, one per step. The bird sits on the step she is on. Done
-   steps get a gold star, and locked steps are grey with a padlock. The big card at the side opens
-   free play.
+   steps get a gold star, and locked steps are grey with a padlock. The big xylophone card at the
+   side opens free play. Beside it, a blue card with two music notes opens the songs (below it when
+   the iPad is on its side, next to it when it is upright).
 3. **Free play**: all seven bars. Each tap plays the note, shows a little ripple and a floating note,
    and the bird says the note's name. When she taps quickly, the name waits until she pauses, so
    only the last bar is named. She can also slide a finger along the bars; the bar she stops on is
@@ -61,10 +63,33 @@ music playback, so on recent iPadOS versions it plays even when the iPad is set 
    tries the right bar glows gently. If she does nothing for a while, the bird sings again, twice at
    most; then the right bar just glows and the bird waits (tap the bird to hear the note again).
    After a few right answers (5 or 6) a "well done" card appears.
-5. **Grown‑ups area**: press and **hold** the gear button for about 1.5 seconds (a short tap only
+5. **Songs**: one big picture card per song (a star, a lamb, a bun, a bell), with the song's name
+   in small letters underneath for the grown‑up. The back arrow returns to the path; the little
+   xylophone button at the other side goes straight to free play.
+6. **A song**: the whole xylophone, the song's picture at the top, and two big picture buttons: the
+   **bird** (listen) and the **mallet** (play along).
+   - **Listen** starts by itself when the song opens. The bird says "listen", then plays the song,
+     slowly; each bar lights up as its note sounds. If she taps a bar meanwhile, it joins in
+     softly, without talking over the music.
+   - A short celebration follows (the song's picture pops up with a little burst of colour), the
+     bird says "your turn", and **play along** begins. The bar whose turn it is glows and waits.
+     Every tap plays that note and the next bar lights up. The bird says the note's name after
+     the tap (when she taps quickly, only when she pauses). Several fingers at once count as one
+     tap. There is no buzzer, no score, no timer and nothing to get wrong.
+   - At the end: the last name, the happy chime, the picture and "well done". Then the xylophone
+     rests: every bar plays its own note and name, and the mallet button breathes gently to invite
+     another go. Tap the bird to hear the song again.
+   - If the iPad hides the app, or pauses the sound (Siri, an alarm, a call), while a song is playing,
+     the song stops and the xylophone rests. Tap the bird to hear it again.
+7. **Grown‑ups area**: press and **hold** the gear button for about 1.5 seconds (a short tap only
    shows a hint). There you can change the language, turn sound on or off, pick soft or normal
-   volume, turn talking on or off, see which steps are done (and how many times), open any step,
-   and clear progress.
+   volume, turn talking on or off, turn **songs** on or off (off hides the Songs card), choose how
+   **playing along** works, see which steps are done (and how many times), open any step, and
+   clear progress.
+   - **Any bar** (the default, best for the youngest): whichever bar she taps, the song plays its
+     next note and moves on, so she always makes the tune.
+   - **Lit bar only**: the song waits for the glowing bar. Other bars are welcome too; they play
+     their own note softly and say its name, and the song carries on when she taps the lit one.
 
 Each note keeps its colour everywhere: Do red, Re orange, Mi yellow, Fa green, Sol light blue,
 La dark blue, Si purple. Low notes are on the left and high notes on the right in both languages,
@@ -97,6 +122,37 @@ Example: an easy two‑note warm‑up before everything else:
 
 ```js
 { id: 'do-sol', game: 'find-note', notes: ['do', 'sol'], new: ['do', 'sol'], choices: 2, rounds: 4 },
+```
+
+## Add or change a song
+
+The songs are plain data in `index.html`: search for `const SONGS`. Each line is one song card, in
+order:
+
+```js
+{ id: 'twinkle', pic: 'star', ar: 'النجمة الصغيرة', en: 'Twinkle, Twinkle, Little Star', beat: .66,
+  tune: 'do do sol sol la la sol:2 | fa fa mi mi re re do:2' },
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | A short unique name. |
+| `pic` | The picture on the card: `star`, `lamb`, `bun` or `bell`. The pictures are drawn in `SONG_PICS` (a few lines of SVG each), so a new one can be added there. |
+| `ar`, `en` | The song's name, shown small under the picture. |
+| `beat` | Seconds per beat when the bird plays it. Bigger is slower; `.55` to `.7` is calm. |
+| `tune` | The notes in order, with spaces between them (`do re mi fa sol la si`). A note lasts one beat; add `:2` for two beats, `:4` for four, `:.5` for half a beat. A `|` between phrases is only there to make it easy to read. |
+
+Only the seven bars exist, one octave from Do to Si, so a tune has to fit inside it. That is why
+Frère Jacques stops after "morning bells are ringing": its "ding, dang, dong" needs a note lower
+than Do. Keep songs short, because in play‑along she taps once per note (the four songs have
+14 to 26 notes and last 10 to 18 seconds). A note that is not one of the seven is left out and
+reported in the browser console.
+
+Example, Ode to Joy (public domain):
+
+```js
+{ id: 'joy', pic: 'star', ar: 'نشيد الفرح', en: 'Ode to Joy', beat: .6,
+  tune: 'mi mi fa sol | sol fa mi re | do do re mi | mi:1.5 re:.5 re:2' },
 ```
 
 ## Add a new kind of game (high/low, loud/quiet, short/long …)
@@ -213,9 +269,20 @@ moves the whole octave. The "soft" volume, the default, is quiet on purpose.
 
 ## After changing files
 
-- `index.html`: nothing else to do. Tablets fetch the newest version the next time they are online.
-- Any other file (`sw.js`, icons, manifest): change `CACHE` in `sw.js` (`museeqa-v2`, `v3` …) so
-  tablets fetch it again.
+- When you publish a change, also change `CACHE` in `sw.js` (`museeqa-v2` → `museeqa-v3` …). That
+  tells every tablet to fetch all the files again, and it removes the old offline copy. (For a
+  change to `index.html` alone the tablets would find it anyway, but changing the name is the sure
+  way.) The songs, pictures and sounds are all inside `index.html`, so there are no extra files to
+  list in `sw.js`.
+- Each time the app is opened online it asks GitHub for the newest page (a quick check when nothing
+  has changed), so an update shows up straight away rather than after GitHub's 10‑minute browser
+  cache. Without internet, or when the network has not answered within 3 seconds, it opens the
+  saved copy.
+- **To get an update onto an iPad** where Museeqa is on the Home Screen: make sure the iPad is
+  online, open Museeqa from the Home Screen and wait about ten seconds, then close it fully (swipe
+  up from the bottom edge and hold to see the open apps, then swipe Museeqa away) and open it
+  again. The first open fetches the new version in the background; the second open shows it.
+  Progress and settings stay.
 
 Progress and settings are saved on the device only (`localStorage`, key `museeqa.v1`). Nothing is
 sent anywhere. There are no links out of the app, no purchases and no adverts.
