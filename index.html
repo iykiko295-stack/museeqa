@@ -1187,7 +1187,8 @@ const applyCalm = () => document.body.classList.toggle('calm', !moving());
 reduced.addEventListener && reduced.addEventListener('change', applyCalm);
 FX.init(); applyCalm(); applyLang(); syncSegs(); openHome();
 window.__museeqa = { S, STEPS, NOTES, GAMES, store, Sound, Voice, openStep, openPath, openPlay, openHome, openParents, stepState, currentStep };
-if (typeof PACKAGE !== 'undefined' && PACKAGE && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+// offline copy; inside a sandboxed frame (a Claude page) there is no service worker, and reading it throws
+try { if (typeof PACKAGE !== 'undefined' && PACKAGE && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 })();
 </script>
 
