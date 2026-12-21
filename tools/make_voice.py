@@ -11,6 +11,11 @@ Reads voice/phrases.json and writes one MP3 per phrase to voice/<lang>/<key>.mp3
 Needs: `pip install piper-tts`, ffmpeg (with libmp3lame), and the Piper voice
 files (<model>.onnx and <model>.onnx.json) in the models folder. The models
 folder is --models, else $MUSEEQA_PIPER_MODELS, else ./piper-models.
+
+Arabic tips: write full diacritics (tashkeel). For a word ending in ة at the
+very end of a phrase, write ـهْ instead (جَمِيلَهْ) so it is said "jameela"
+and not "jameelat". Piper adds a little randomness, so each run sounds
+slightly different: remake only the keys you changed.
 """
 
 import argparse
@@ -142,6 +147,7 @@ def main():
                or not (models / f"{data[lang]['model']}.onnx.json").exists()]
     if missing:
         print(f"Missing Piper voice files in {models.resolve()}. Download them with:", file=sys.stderr)
+        print(f"  mkdir -p {models}", file=sys.stderr)
         for name in missing:
             for url in model_urls(name):
                 print(f"  curl -L -o {models / Path(url).name} {url}", file=sys.stderr)

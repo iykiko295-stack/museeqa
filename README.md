@@ -134,6 +134,15 @@ voices are "kareem" (Arabic, Jordanian, male) and "jenny_dioco" (English, Britis
 has no female Arabic voice, so the Arabic is male. The Arabic always talks to her in the feminine
 (اسمعي، دورك، أحسنتِ), the way Alwani does.
 
+Credits and licences:
+- **English voice:** "Jenny (Dioco)", made with Piper. Its dataset licence allows any use. It asks
+  for credit when software speaks on demand, but not for ready‑made clips like these. The credit is
+  given here anyway.
+- **Arabic voice:** "kareem" (`ar_JO-kareem-medium`) from the Piper voices collection. That
+  collection is MIT, but the Arabic recordings it was trained on state no licence. That is fine for
+  a family app. If Museeqa is ever published more widely, replacing these clips with your own
+  recordings (below) removes the doubt.
+
 **To use your own voice (recommended if you can):** record each phrase as a short MP3 and save it
 over the file with the same name, for example `voice/ar/welldone.mp3`. Then run:
 
