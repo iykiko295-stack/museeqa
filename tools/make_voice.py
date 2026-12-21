@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,7 +32,10 @@ from pathlib import Path
 try:  # piper-tts 1.4+ calls the package piper_tts; older versions call it piper
     from piper_tts import PiperVoice, SynthesisConfig
 except ImportError:
-    from piper import PiperVoice, SynthesisConfig
+    try:
+        from piper import PiperVoice, SynthesisConfig
+    except ImportError:
+        sys.exit("make_voice.py needs Piper: pip install piper-tts")
 
 ROOT = Path(__file__).resolve().parent.parent
 PHRASES_FILE = ROOT / "voice" / "phrases.json"
@@ -132,6 +136,8 @@ def main():
     parser.add_argument("--only", choices=["ar", "en"], help="make one language only")
     parser.add_argument("keys", nargs="*", help="phrase keys to (re)make; default: all")
     args = parser.parse_args()
+    if not shutil.which("ffmpeg"):
+        sys.exit("make_voice.py needs ffmpeg (with MP3 support). On a Mac: brew install ffmpeg")
 
     models = Path(args.models or os.environ.get("MUSEEQA_PIPER_MODELS") or "piper-models")
     data = json.loads(PHRASES_FILE.read_text(encoding="utf-8"))
