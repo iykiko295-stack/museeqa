@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>موسيقى</title>
+<meta name="claude:search" content="A calm first music app for small children: seven big colourful xylophone bars play Do Re Mi Fa Sol La Si, and a little bird teaches the notes a few at a time. Tap a bar to hear the note and its name in Arabic or English; a gentle find-the-note game opens steps along a dotted path. Also called Museeqa or موسيقى; a toy xylophone and first music lesson.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="موسيقى">
@@ -119,7 +120,7 @@ svg{display:block}
 @keyframes nudge{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .stone.fresh{animation:fresh .8s cubic-bezier(.34,1.56,.64,1)}
 @keyframes fresh{0%{transform:scale(.7)}100%{transform:scale(1)}}
-.stone .perch{position:absolute;width:56%;bottom:74%;inset-inline-end:-16%}
+.stone .perch{position:absolute;width:56%;bottom:74%;inset-inline-end:-16%;pointer-events:none}.stone .perch .bod{pointer-events:auto}
 
 /* ---------- the xylophone ---------- */
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 24px 26px}
@@ -772,7 +773,7 @@ function show(name) {
 let eatClick = false;
 addEventListener('pointerdown', () => { eatClick = false; }, true);
 addEventListener('click', e => {
-  const early = performance.now() - S.shownAt < 450 && e.target.closest && e.target.closest('button');
+  const early = performance.now() - S.shownAt < 450 && e.target.closest && e.target.closest('button:not(.bar)');
   if (early) S.shownAt = performance.now();
   if (early || (eatClick && e.detail)) { e.stopPropagation(); e.preventDefault(); }
   eatClick = false;
@@ -884,7 +885,7 @@ function strike(bar, e) {
   // so names don't pile up on top of the notes, and only the bar she stops on is named.
   const now = performance.now(), fast = now - S.lastTap < 900; S.lastTap = now;
   clearTimeout(S.nameT);
-  S.nameT = setTimeout(() => { if (S.screen === 'play') Voice.say([id]); }, fast ? 700 : 400);
+  S.nameT = setTimeout(() => { if (S.screen === 'play') Voice.say([id]); }, fast ? 900 : 400);
 }
 const glide = new Map();          // finger -> the bar it is on, so a finger sliding across plays every bar
 px.addEventListener('pointerdown', e => {
@@ -907,7 +908,8 @@ px.addEventListener('click', e => { if (e.detail !== 0) return; const b = e.targ
    in this step (oldest first), and returns
      { answer: the right note, options: the notes shown as bars }
    It may also give play() to make its own sound for the question, and say: [voice clips] to say
-   after it (say: [] says nothing). She may answer as soon as the question has sounded.
+   after it (say: [] says nothing). She may answer as soon as the question has sounded; if play()
+   makes more than one sound, let it return its length in seconds, and answers count after that.
    To add a new kind of step, add an entry here and use its name as `game` in STEPS. */
 const GAMES = {
   // the bird sings one note; she finds it among `choices` bars
@@ -996,9 +998,10 @@ async function ask(tok, first) {
   const R = S.R, bub = $('bubble');
   if (first) { await Voice.say(['listen']); if (!live()) return; await sleep(120); }
   sing();
-  if (R.play) R.play(); else Sound.note(R.answer);
+  const len = R.play ? +R.play() || 0 : (Sound.note(R.answer), 0);   // play() may return its length in seconds
   // with the sound off she can still play: the bird shows the colour and the name instead
   if (!store.sound) { const n = NOTE[R.answer]; bub.innerHTML = `<i style="--c:${n.c}"></i>${names(R.answer)[0]}`; bub.classList.add('show'); }
+  if (len) { await sleep(len * 1000); if (!live()) return; }
   // she may answer as soon as the note has sounded; the name follows unless she already has
   S.phase = 'waiting'; S.waitAt = performance.now();
   await sleep(700); if (!live()) return;
@@ -1010,7 +1013,7 @@ function onGameBar(b, e) {
   const id = b.dataset.n;
   Sound.note(id); hit(b, e && e.clientX, e && e.clientY);
   if (S.phase === 'waiting') { if (id === S.R.answer) right(b); else notYet(b); }
-  else if (S.phase === 'again' && id === S.R.answer) right(b);       // she found it herself just after a miss
+  else if (S.phase === 'again' && id === S.R.answer && performance.now() - S.missAt > 250) right(b);   // found it herself, not in the same slap
 }
 async function right(b) {
   const tok = S.tok; S.q++; S.phase = 'happy'; S.r++;
@@ -1029,7 +1032,7 @@ async function right(b) {
 // meanwhile the right bar still counts; other bars just play their note
 async function notYet(b) {
   const tok = S.tok, q = ++S.q, live = () => tok === S.tok && q === S.q;
-  S.phase = 'again'; S.miss++;
+  S.phase = 'again'; S.miss++; S.missAt = performance.now();
   tilt(b); birdDo($('birdBtn'), 'tilt', 1000);
   await sleep(900); if (!live()) return;
   if (S.miss >= 2) glow(gx, S.R.answer, true);          // after two tries the right bar glows softly

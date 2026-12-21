@@ -31,11 +31,11 @@ from pathlib import Path
 
 try:  # piper-tts 1.4+ calls the package piper_tts; older versions call it piper
     from piper_tts import PiperVoice, SynthesisConfig
-except ImportError:
+except ImportError as e:
     try:
         from piper import PiperVoice, SynthesisConfig
     except ImportError:
-        sys.exit("make_voice.py needs Piper: pip install piper-tts")
+        sys.exit(f"make_voice.py needs Piper: pip install piper-tts\n({e})")
 
 ROOT = Path(__file__).resolve().parent.parent
 PHRASES_FILE = ROOT / "voice" / "phrases.json"

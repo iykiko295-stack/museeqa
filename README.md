@@ -116,7 +116,8 @@ round(step, past) → { answer, options, play?, say? }
 - `say` (optional): the voice clips to say after the sound. If it is missing, the app says the
   answer's name. `say: []` says nothing, so she has to listen.
 
-She may answer as soon as the question has sounded.
+She may answer as soon as the question has sounded. If `play()` makes more than one sound, let it
+return its length in seconds; the bars count after that.
 
 For example, a "listen only" game, where the bird does not say the name, is a few lines:
 
@@ -135,8 +136,9 @@ A "which is higher?" step cannot simply reuse the note bars: the bars are always
 (long to short, left to right), so the right answer would always be the right‑hand bar. Like
 loud/quiet and short/long, it needs its own kind of button on the step screen, which is a small
 change in `setBars` / `onGameBar`, not only in the data. In its `play()`, play the two sounds one
-after the other with a delay, for example `Sound.note(a); Sound.note(b, { when: .7 });` (without
-`when` they sound at the same moment), and return `say: []` so the bird does not say the answer.
+after the other with a delay and return how long that takes, for example
+`play() { Sound.note(a); Sound.note(b, { when: .7 }); return .9; }` (without `when` they sound at
+the same moment), and return `say: []` so the bird does not say the answer.
 
 New words on screen go in `TEXT` (both `ar` and `en`). New spoken words go in
 `voice/phrases.json` (see below).
