@@ -1,8 +1,8 @@
 // موسيقى: keeps the app on the device so it opens without internet (same as ألواني).
 // When the app changes, change the name below (museeqa-v3, v4 ...): tablets then fetch every file again.
 // Everything the app needs is in these files (the songs, pictures and sounds are inside index.html).
-// v2: songs.
-const CACHE = 'museeqa-v2';
+// v2: songs. v3: one-finger song, which song is hiding?, the drum, goodnight notes.
+const CACHE = 'museeqa-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   // 'reload' skips the browser's own short-term copy, so the new cache really holds the new files

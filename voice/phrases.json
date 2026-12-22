@@ -18,7 +18,12 @@
       "yes3": "مُمْتَاز!",
       "welldone": "أَحْسَنْتِ، عَزَفْتِ مُوسِيقَى جَمِيلَهْ!",
       "letsplay": "هَيَّا نَعْزِف!",
-      "newnotes": "نَغَمَاتٌ جَدِيدَهْ!"
+      "newnotes": "نَغَمَاتٌ جَدِيدَهْ!",
+      "dum": "دُمّ!",
+      "tek": "تَّكْ!",
+      "which": "أَيُّ أُغْنِيَةٍ هَذِهِ؟",
+      "bedtime": "حَانَ وَقْتُ النَّوْمِ!",
+      "goodnight": "تُصْبِحُونَ عَلَى خَيْر!"
     }
   },
   "en": {
@@ -40,7 +45,12 @@
       "yes3": "Lovely!",
       "welldone": "Well done! What lovely music!",
       "letsplay": "Let's play music!",
-      "newnotes": "New notes!"
+      "newnotes": "New notes!",
+      "dum": "Doom!",
+      "tek": "Tek!",
+      "which": "Which song is this?",
+      "bedtime": "It's bedtime!",
+      "goodnight": "Goodnight, notes!"
     }
   }
 }
