@@ -48,6 +48,7 @@ music playback, so on recent iPadOS versions it plays even when the iPad is set 
 | `voice/ar/*.mp3`, `voice/en/*.mp3` | The voice clips, 51 in each language (the source files that get embedded). |
 | `tools/make_voice.py` | Makes the clips again from `phrases.json` with Piper (a free text‑to‑speech program). |
 | `tools/embed_voice.py` | Copies the clips from `voice/` into `index.html`. |
+| `tools/merge_parts.py` | Copies one part's marked regions from a working copy of `index.html` into the app, after checking that the copy changed nothing outside them (`--list` lists the regions). |
 
 ## The screens
 
