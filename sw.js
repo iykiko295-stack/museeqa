@@ -1,8 +1,8 @@
 // موسيقى: keeps the app on the device so it opens without internet (same as ألواني).
 // When the app changes, change the name below (museeqa-v3, v4 ...): tablets then fetch every file again.
 // Everything the app needs is in these files (the songs, pictures and sounds are inside index.html).
-// v2: songs. v3: one-finger song, which song is hiding?, the drum, goodnight notes.
-const CACHE = 'museeqa-v3';
+// v2: songs. v3: one-finger song, which song is hiding?, the drum, goodnight notes. v4: the learning journey, the Garden games.
+const CACHE = 'museeqa-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-64.png', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   // 'reload' skips the browser's own short-term copy, so the new cache really holds the new files
@@ -22,7 +22,11 @@ self.addEventListener('fetch', e => {
     let ask = req;
     try { ask = new Request(req, { cache: 'no-cache' }); } catch (err) {}
     const net = fetch(ask).then(res => {
-      if (!res.ok) return res;
+      if (res.type === 'opaqueredirect') return res;
+      // the site answering an error (moved, switched off): the saved app, never the server's error page with its links
+      if (!res.ok) return caches.match('./index.html').then(hit => hit || res);
+      // only the app's own page is saved as the app
+      if (!/\/(index\.html)?$/.test(new URL(req.url).pathname)) return res;
       const copy = res.clone();
       return caches.open(CACHE).then(c => c.put('./index.html', copy)).then(() => res);
     });
